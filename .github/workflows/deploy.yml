@@ -1,0 +1,83 @@
+
+name: Build and Deploy .NET 10 to Azure
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  AZURE_RESOURCE_GROUP: rg-expense-dev
+  AZURE_WEBAPP_NAME: app-expense-core-dev
+  DOTNET_VERSION: '10.0.x'
+  PROJECT_PATH: './MyFirstAzureWebApp.csproj'
+  PUBLISH_PATH: './publish'
+
+jobs:
+  build:
+    name: Build and Publish
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore NuGet packages
+        run: dotnet restore ${{ env.PROJECT_PATH }}
+
+      - name: Build application
+        run: dotnet build ${{ env.PROJECT_PATH }} --configuration Release --no-restore
+
+      - name: Publish application
+        run: dotnet publish ${{ env.PROJECT_PATH }} --configuration Release --no-build --output ${{ env.PUBLISH_PATH }}
+
+      - name: Upload deployment artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: webapp-package
+          path: ${{ env.PUBLISH_PATH }}
+          if-no-files-found: error
+
+  deploy:
+    name: Deploy to Azure App Service
+    runs-on: windows-latest
+    needs: build
+
+    steps:
+      - name: Download deployment artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: webapp-package
+          path: ./publish
+
+      - name: Azure Login using OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Verify target App Service
+        shell: pwsh
+        run: |
+          az webapp show `
+            --name "${{ env.AZURE_WEBAPP_NAME }}" `
+            --resource-group "${{ env.AZURE_RESOURCE_GROUP }}" `
+            --query "{Name:name, State:state, Hostname:defaultHostName}" `
+            --output table
+
+      - name: Deploy to Azure App Service
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.AZURE_WEBAPP_NAME }}
+          package: ./publish
