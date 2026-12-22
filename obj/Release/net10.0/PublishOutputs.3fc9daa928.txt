@@ -1,0 +1,7 @@
+E:\webapp\web-app-2\publish\MyFirstAzureWebApp.exe
+E:\webapp\web-app-2\publish\appsettings.Development.json
+E:\webapp\web-app-2\publish\appsettings.json
+E:\webapp\web-app-2\publish\MyFirstAzureWebApp.dll
+E:\webapp\web-app-2\publish\MyFirstAzureWebApp.deps.json
+E:\webapp\web-app-2\publish\MyFirstAzureWebApp.runtimeconfig.json
+E:\webapp\web-app-2\publish\MyFirstAzureWebApp.pdb
