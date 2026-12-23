@@ -27,10 +27,8 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v4
 
-      - name: Setup .NET 10
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: ${{ env.DOTNET_VERSION }}
+      - name: Verify .NET SDK
+        run: dotnet --version
 
       - name: Restore NuGet packages
         run: dotnet restore ${{ env.PROJECT_PATH }}
