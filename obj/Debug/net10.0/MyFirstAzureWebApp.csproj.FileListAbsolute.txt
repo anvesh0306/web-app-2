@@ -96,3 +96,9 @@ E:\webapp\web-app-2\obj\Debug\net10.0\refint\MyFirstAzureWebApp.dll
 E:\webapp\web-app-2\obj\Debug\net10.0\MyFirstAzureWebApp.pdb
 E:\webapp\web-app-2\obj\Debug\net10.0\MyFirstAzureWebApp.genruntimeconfig.cache
 E:\webapp\web-app-2\obj\Debug\net10.0\ref\MyFirstAzureWebApp.dll
+E:\webapp\web-app-2\bin\Debug\net10.0\publish\web.config
+E:\webapp\web-app-2\bin\Debug\net10.0\publish\appsettings.Development.json
+E:\webapp\web-app-2\bin\Debug\net10.0\publish\appsettings.json
+E:\webapp\web-app-2\bin\Debug\net10.0\publish\MyFirstAzureWebApp.deps.json
+E:\webapp\web-app-2\bin\Debug\net10.0\publish\MyFirstAzureWebApp.runtimeconfig.json
+E:\webapp\web-app-2\bin\Debug\net10.0\publish\MyFirstAzureWebApp.staticwebassets.endpoints.json
